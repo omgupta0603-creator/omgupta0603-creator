@@ -35,33 +35,6 @@ function splitChars(el) {
   });
 }
 
-// Wrap each word of an element's text nodes in a span, keeping inline markup intact
-function splitWords(el) {
-  const out = [];
-  const walk = (node) => {
-    [...node.childNodes].forEach((child) => {
-      if (child.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        child.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-          const span = document.createElement('span');
-          span.textContent = part;
-          frag.appendChild(span);
-          out.push(span);
-        });
-        child.replaceWith(frag);
-      } else if (child.classList && child.classList.contains('cite')) {
-        out.push(child);
-      } else {
-        walk(child);
-      }
-    });
-  };
-  walk(el);
-  return out;
-}
-
 if (animate) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ ease: 'power3.out', duration: 0.8 });
@@ -76,24 +49,6 @@ if (animate) {
 
   const heroEls = gsap.utils.toArray('[data-hero]');
   if (heroEls.length) tl.fromTo(heroEls, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, stagger: 0.08 }, heroMark ? 0.35 : 0);
-
-  // AI answer card: the query types itself, the answer arrives with its citations
-  const query = document.querySelector('.engine-query');
-  const answer = document.querySelector('.engine-answer');
-  if (query && answer) {
-    const text = query.dataset.query || query.textContent;
-    query.textContent = '';
-    const words = splitWords(answer);
-    const sources = gsap.utils.toArray('.src');
-    gsap.set(words, { autoAlpha: 0 });
-    gsap.set(sources, { autoAlpha: 0, y: 10 });
-    gsap.set('.engine-tag', { autoAlpha: 0 });
-    const typed = { n: 0 };
-    tl.to(typed, { n: text.length, duration: text.length * 0.035, ease: 'none', onUpdate: () => { query.textContent = text.slice(0, Math.round(typed.n)); } })
-      .to('.engine-tag', { autoAlpha: 1, duration: 0.3 }, '+=0.2')
-      .to(words, { autoAlpha: 1, duration: 0.25, stagger: 0.022, ease: 'none' })
-      .to(sources, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.5 }, '-=0.2');
-  }
 
   // Rotating role in the hero greeting
   const rotator = document.querySelector('.rotator');
