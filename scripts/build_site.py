@@ -53,8 +53,8 @@ BRANDS = [("fareye", "FarEye"), ("orientbell", "Orientbell Tiles"), ("maison-dar
           ("beach-bum", "Beach Bum"), ("aaft", "AAFT"), ("dental-care", "Multispeciality Family Dental Care"),
           ("apollo", "Apollo Hospitals"), ("anko-ka-khel", "Anko Ka Khel LLP"), ("ajmera", "Ajmera Fashion"),
           ("saroj", "Saroj Super Speciality Hospital"), ("jiit", "Jaypee Institute of Information Technology"),
-          ("viraj", "Viraj Profiles"), ("azure", "&Atilde;zure Premium Porcelain")]
-DARK_BRANDS = {"azure"}  # white logos sit on a dark plate
+          ("viraj", "Viraj Profiles"), ("azure", "&Atilde;zure Premium Collection")]
+DARK_BRANDS = set()  # white logos sit on a dark plate
 INDUSTRIES = [("Logistics SaaS", "Software"), ("Medical education", "Learning"), ("Home finance", "Financial services"),
               ("Healthcare", "Clinics &amp; hospitals"), ("Infrastructure", "Building &amp; tiles"), ("D2C", "Direct to consumer")]
 # Home-page industry explorer: name, icon, accent, what I do for that sector, chips on its visual
