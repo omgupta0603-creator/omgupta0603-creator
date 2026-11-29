@@ -149,6 +149,13 @@ RANKINGS = [("what is last mile tracking", 2), ("best delivery routing software"
 AIO = [("last mile courier tracking", "cites FarEye as a source", "Cited as a source"),
        ("last mile logistics tracking", "cites FarEye as a source", "Cited as a source"),
        ("last mile delivery software", "names FarEye among leading platforms", "Named among leaders")]
+# Viraj Profiles (stainless steel): Google screenshots supplied by Om
+VIRAJ_STATS = [("#1", "on Google for 3 keywords"), ("1st", "brand named in 2 AI Overviews"), ("3", "product lines: wire, fasteners, flanges")]
+VIRAJ_RANKINGS = [("viraj-rank-wire", "stainless steel wire manufacturers in India", 1),
+                  ("viraj-rank-fasteners-india", "stainless steel fasteners manufacturers in india", 1),
+                  ("viraj-rank-fasteners", "stainless steel fasteners manufacturers", 1)]
+VIRAJ_AIO = [("viraj-aio-flanges", "stainless steel flanges manufacturers in india"),
+             ("viraj-aio-wire", "stainless steel wire manufacturers in India")]
 META_APPROACH = ["Ran 14 campaigns, mainly with the messaging objective so people could start a chat straight from the ad",
                  "Tested engagement, video and Reel-view campaigns alongside them",
                  "Tracked cost per conversation for every campaign in Ads Manager"]
@@ -654,6 +661,10 @@ rank_shots = "".join(proof(f"rank-{k + 1}", f'<span class="proof-pos"><b>#{pos}<
                            f"&lsquo;{kw}&rsquo; ranks at position {pos} on Google (US)") for k, (kw, pos) in enumerate(RANKINGS))
 aio_shots = "".join(proof(f"aio-{k + 1}", f'<span class="chip chip-blue">{tag}</span>', kw,
                           f"&lsquo;{kw}&rsquo; {what} in the AI Overview") for k, (kw, what, tag) in enumerate(AIO))
+viraj_shots = "".join(proof(f, f'<span class="proof-pos"><b>#{pos}</b><small>Google</small></span>', kw,
+                            f"&lsquo;{kw}&rsquo;: Viraj ranks at position {pos} on Google") for f, kw, pos in VIRAJ_RANKINGS)
+viraj_aio = "".join(proof(f, '<span class="chip chip-blue">Listed first</span>', kw,
+                          f"&lsquo;{kw}&rsquo;: Google&rsquo;s AI Overview names Viraj Profiles first and cites viraj.com") for f, kw in VIRAJ_AIO)
 meta_rows = "".join(f'<tr><td>{c}</td><td>&#8377;{a}</td><td>{r}</td><td>&#8377;{cpr}</td></tr>' for c, a, r, cpr in META_TABLE)
 
 
@@ -702,6 +713,18 @@ work = page_head("Work", 'Work &amp; <span class="grad-text">Results</span>',
         <div class="section-head" style="margin-top:96px" data-reveal><div>{label("AI Overviews")}<h2>Cited by Google&rsquo;s AI</h2></div><p>AEO keywords where Google&rsquo;s AI Overview cites or names FarEye.</p></div>
         <div class="proofs" data-reveal data-stagger>{aio_shots}</div>
         <p class="source">Google US, checked 13 Nov 2026. Click any card to see the full screenshot.</p>
+      </div>
+    </section>
+
+    <section class="section line-top case" id="viraj-profiles">
+      <div class="wrap">
+        <div class="case-head" data-reveal><div class="brand-plate big"><img src="assets/brands/viraj.png" alt="Viraj Profiles" loading="lazy"></div><p>Viraj Profiles Pvt. Ltd. is an Indian stainless steel manufacturer. Its product pages for wire, fasteners and flanges rank first on Google, and Google&rsquo;s AI Overview names Viraj first among manufacturers.</p></div>
+        <div class="result-grid" style="margin-top:48px" data-reveal>{stat_tiles(VIRAJ_STATS)}</div>
+        <div class="section-head" style="margin-top:96px" data-reveal><div>{label("Keyword rankings")}<h2>Number one on Google</h2></div><p>Viraj product pages in the top organic position for manufacturer searches.</p></div>
+        <div class="proofs" data-reveal data-stagger>{viraj_shots}</div>
+        <div class="section-head" style="margin-top:96px" data-reveal><div>{label("AI Overviews")}<h2>Named first by Google&rsquo;s AI</h2></div><p>Viraj Profiles is the first manufacturer listed, and viraj.com the first source cited.</p></div>
+        <div class="proofs two" data-reveal data-stagger>{viraj_aio}</div>
+        <p class="source">Google search, India. Click any card to see the full screenshot.</p>
       </div>
     </section>
 
