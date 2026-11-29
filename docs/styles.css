@@ -500,9 +500,11 @@ fieldset.field { border: 0; margin: 0 0 var(--s2); padding: 0; }
 
 /* ===== Portfolio content: brands, case studies, results ===== */
 .portrait img[src$=".png"] { object-fit: contain; object-position: center bottom; }
-.brand-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.brand-grid { --cols: 6; --gap: 14px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.brand-grid > .brand-plate { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
 .brand-plate { display: grid; place-items: center; height: 112px; padding: 16px 18px; border-radius: var(--radius-sm, 14px); background: #F8FAFC; border: 1px solid var(--line-2); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
 .brand-plate img { max-width: 100%; max-height: 72px; object-fit: contain; }
+.brand-plate.dark { background: #15171F; border-color: rgba(248, 250, 252, .16); }
 .brand-plate:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgba(56, 189, 248, .6); }
 .brand-plate.big { width: 260px; height: 120px; flex-shrink: 0; }
 .work-card { display: flex; flex-direction: column; gap: 14px; }
@@ -564,14 +566,14 @@ fieldset.field { border: 0; margin: 0 0 var(--s2); padding: 0; }
 .tl-logo { display: grid; place-items: center; width: 56px; height: 56px; flex-shrink: 0; border-radius: 14px; background: #F8FAFC; padding: 6px; overflow: hidden; }
 .tl-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .tl-title .tl-company { margin-top: 2px; }
-@media (max-width: 1180px) { .brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1180px) { .brand-grid { --cols: 4; } }
 @media (max-width: 1024px) {
   .case-split { grid-template-columns: 1fr; }
   .proofs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .phones { min-height: 0; }
 }
 @media (max-width: 640px) {
-  .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .brand-grid { --cols: 2; --gap: 10px; }
   .brand-plate { height: 88px; }
   .case-head { flex-direction: column; align-items: flex-start; gap: var(--s3); }
   .brand-plate.big { width: 200px; height: 96px; }

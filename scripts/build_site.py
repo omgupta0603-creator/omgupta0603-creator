@@ -51,7 +51,10 @@ HOME_TOOLS = 12  # the home page shows the first N tools
 BRANDS = [("fareye", "FarEye"), ("orientbell", "Orientbell Tiles"), ("maison-darome", "Maison D&rsquo;Ar&ocirc;me"),
           ("dtdc", "DTDC"), ("icici-home-finance", "ICICI Home Finance"), ("roadload", "Roadload"),
           ("beach-bum", "Beach Bum"), ("aaft", "AAFT"), ("dental-care", "Multispeciality Family Dental Care"),
-          ("apollo", "Apollo Hospitals"), ("anko-ka-khel", "Anko Ka Khel LLP"), ("ajmera", "Ajmera Fashion")]
+          ("apollo", "Apollo Hospitals"), ("anko-ka-khel", "Anko Ka Khel LLP"), ("ajmera", "Ajmera Fashion"),
+          ("saroj", "Saroj Super Speciality Hospital"), ("jiit", "Jaypee Institute of Information Technology"),
+          ("viraj", "Viraj Profiles"), ("azure", "&Atilde;zure Premium Porcelain")]
+DARK_BRANDS = {"azure"}  # white logos sit on a dark plate
 INDUSTRIES = [("Logistics SaaS", "Software"), ("Medical education", "Learning"), ("Home finance", "Financial services"),
               ("Healthcare", "Clinics &amp; hospitals"), ("Infrastructure", "Building &amp; tiles"), ("D2C", "Direct to consumer")]
 # Home-page industry explorer: name, icon, accent, what I do for that sector, chips on its visual
@@ -236,7 +239,7 @@ def tool_cards(limit=None):
 
 
 def brand_grid():
-    return "".join(f'<li class="brand-plate"><img src="assets/brands/{f}.png" alt="{n}" loading="lazy" decoding="async"></li>'
+    return "".join(f'<li class="brand-plate{" dark" if f in DARK_BRANDS else ""}"><img src="assets/brands/{f}.png" alt="{n}" loading="lazy" decoding="async"></li>'
                    for f, n in BRANDS)
 
 
