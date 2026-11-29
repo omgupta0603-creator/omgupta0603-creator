@@ -774,6 +774,7 @@ PAGES = [
     ("skills.html", "Skills & Expertise | Om Gupta", "SEO, local SEO, SMO, social media marketing, AI visibility and the tools Om Gupta uses.", skills),
     ("contact.html", "Contact | Om Gupta", "Get in touch with Om Gupta about SEO, local SEO, social media or AI visibility.", contact),
 ]
-for f, t, d, b in PAGES:
-    (OUT / f).write_text(page(f, t, d, b))
-print("built", ", ".join(p[0] for p in PAGES))
+if __name__ == "__main__":  # scripts/build_preview.py reuses the content above without writing pages
+    for f, t, d, b in PAGES:
+        (OUT / f).write_text(page(f, t, d, b))
+    print("built", ", ".join(p[0] for p in PAGES))
