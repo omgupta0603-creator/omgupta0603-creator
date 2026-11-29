@@ -22,7 +22,6 @@ ICON.update({
 })
 
 # ---------------------------------------------------------------- content
-GITHUB = "https://github.com/omgupta0603-creator"
 EMAIL = "omgupta0603@gmail.com"
 PHONE = "+91 98999 07821"
 PHONE_HREF = "tel:+919899907821"
@@ -89,9 +88,6 @@ PROCESS = [("Audit", "Crawl, GSC coverage and a baseline of how AI engines cite 
            ("Strategy", "Prioritised fixes, topics, local and social plans."),
            ("Execute", "Technical fixes, content and posts that earn rankings and citations."),
            ("Measure", "GA4, GSC and citation tracking in one report.")]
-RESOURCES = [("check", "SEO audit checklist", "The checks I run before any recommendation."),
-             ("search", "GEO / AEO tracking template", "Prompt sets and a citation log for AI engines."),
-             ("doc", "Content optimization workflow", "From content gap to a published, optimized page.")]
 JOBS = [
     ("SEO &amp; Content Strategist", "AdLift Marketing", "adlift", "Mar 2026 &ndash; Present", True,
      ["Leads client calls, strategy decks and AI visibility (GEO / AEO) programs",
@@ -365,7 +361,7 @@ def page(fname, title, desc, body):
     <div class="wrap grid cols-4">
       <div><span class="logo">om<b>.</b>gupta</span><p style="margin-top:16px;line-height:1.7">SEO &amp; Content Strategist helping brands get found on Google, cited by AI and seen on social.</p></div>
       <div class="footer-links"><h4>Pages</h4>{"".join(f'<a href="{h}">{t}</a>' for h, t in NAV)}</div>
-      <div class="footer-links"><h4>Follow</h4><a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a><a href="mailto:{EMAIL}">Email</a></div>
+      <div class="footer-links"><h4>Connect</h4><a href="mailto:{EMAIL}">Email</a><a href="{PHONE_HREF}">Call</a></div>
       <div><h4>Get in touch</h4><p><a href="mailto:{EMAIL}" style="color:var(--text)">{EMAIL}</a></p><p><a href="{PHONE_HREF}" style="color:var(--text)">{PHONE}</a></p><p>Delhi, India &middot; IST</p></div>
     </div>
     <div class="wordmark" aria-hidden="true">OM GUPTA</div>
@@ -508,13 +504,6 @@ home = f'''    <section class="hero" id="top">
       </div>
     </section>
 
-    <section class="section line-top">
-      <div class="wrap">
-        <div class="section-head" data-reveal><div>{label("Free resources")}<h2>Templates &amp; checklists I use</h2></div><p>Shared on my GitHub. Client data is never included.</p></div>
-        <div class="grid cols-3" data-reveal data-stagger>
-{"".join(f'          <div class="card spot resource"><div class="ico">{ICON[i]}</div><h3>{t}</h3><p>{d}</p><a class="btn btn-sm" href="{GITHUB}" target="_blank" rel="noopener">{ICON["github"]} Open on GitHub</a></div>{chr(10)}' for i, t, d in RESOURCES)}        </div>
-      </div>
-    </section>
 {cta()}'''
 
 # ---------------------------------------------------------------- about
@@ -633,7 +622,7 @@ contact = page_head("Contact", 'Get in <span class="grad-text">Touch</span>', "H
           <div><span class="chip chip-ok"><span class="dot"></span>Available for new projects</span></div>
           <a class="big-mail" href="mailto:{EMAIL}">{EMAIL}</a>
           <dl class="info-list">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in [("Phone", f'<a href="{PHONE_HREF}">{PHONE}</a>'), ("Location", "Delhi, India"), ("Time zone", "IST (UTC+5:30)"), ("Languages", "English &middot; Hindi")])}</dl>
-          <div class="socials-block">{label("Find me online")}<div class="socials"><a class="social" href="{GITHUB}" aria-label="GitHub" target="_blank" rel="noopener">{ICON["github"]}</a><a class="social" href="mailto:{EMAIL}" aria-label="Email">{ICON["mail"]}</a><a class="social" href="{PHONE_HREF}" aria-label="Call {PHONE}">{ICON["chat"]}</a></div></div>
+          <div class="socials-block">{label("Find me online")}<div class="socials"><a class="social" href="mailto:{EMAIL}" aria-label="Email">{ICON["mail"]}</a><a class="social" href="{PHONE_HREF}" aria-label="Call {PHONE}">{ICON["chat"]}</a></div></div>
         </aside>
         <div data-reveal>
           <form id="contact-form" class="card form-card" novalidate>
