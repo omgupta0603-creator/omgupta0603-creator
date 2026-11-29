@@ -334,8 +334,6 @@ a.card:hover, .card.lift:hover { transform: translateY(-4px); }
 .step-bar { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--grad); transform-origin: left; }
 
 /* ===== Resources ===== */
-.resource p { font-size: 15px; margin: 10px 0 var(--s3); }
-.resource .btn svg { width: 16px; height: 16px; }
 
 /* ===== CTA ===== */
 .cta-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s7) var(--s8); background: linear-gradient(120deg, rgba(56, 189, 248, .14), rgba(129, 140, 248, .14)); border-color: rgba(56, 189, 248, .25); }
