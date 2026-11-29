@@ -5,6 +5,7 @@ Usage, from the repo root:  python3 scripts/build_site.py docs
 Content lives in the data lists below. Drop a photo at docs/assets/portrait.jpg
 (and optionally docs/assets/working.jpg) and re-run to replace the silhouettes.
 """
+import hashlib
 import re
 import sys
 import pathlib
@@ -319,6 +320,11 @@ def industry_explorer():
 NAV = [("index.html", "Home"), ("about.html", "About"), ("work.html", "Work"), ("skills.html", "Skills"), ("contact.html", "Contact")]
 
 
+def asset(path):
+    """URL for a CSS/JS file with a content hash, so browsers fetch it again whenever it changes."""
+    return f"{path}?v={hashlib.md5((OUT / path).read_bytes()).hexdigest()[:8]}"
+
+
 def page(fname, title, desc, body):
     links = "".join(f'<li><a href="{h}"{" aria-current=&quot;page&quot;" if h == fname else ""}>{t}</a></li>' for h, t in NAV)
     links = links.replace("&quot;", '"')
@@ -330,6 +336,7 @@ def page(fname, title, desc, body):
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <meta name="theme-color" content="#0F172A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:type" content="website">
@@ -337,7 +344,7 @@ def page(fname, title, desc, body):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="{asset("styles.css")}">
 </head>
 <body>
   <div class="progress" aria-hidden="true"><span></span></div>
@@ -365,12 +372,12 @@ def page(fname, title, desc, body):
     <div class="footer-base"><div class="wrap"><span>&copy; <span id="year">2026</span> Om Gupta &middot; SEO &amp; Content Strategist</span><a href="#top">Back to top &uarr;</a></div></div>
   </footer>
   <dialog class="lightbox" aria-label="Screenshot"><button class="lightbox-close" type="button" aria-label="Close">&times;</button><img alt=""><p class="lightbox-cap"></p></dialog>
-  <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="js/spotlight.js"></script>
-  <script src="js/marquee.js"></script>
-  <script src="js/network.js"></script>
-  <script src="main.js"></script>
+  <script src="{asset("vendor/gsap.min.js")}"></script>
+  <script src="{asset("vendor/ScrollTrigger.min.js")}"></script>
+  <script src="{asset("js/spotlight.js")}"></script>
+  <script src="{asset("js/marquee.js")}"></script>
+  <script src="{asset("js/network.js")}"></script>
+  <script src="{asset("main.js")}"></script>
 </body>
 </html>
 '''
