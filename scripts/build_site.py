@@ -376,7 +376,6 @@ def page(fname, title, desc, body):
   <script src="{asset("vendor/ScrollTrigger.min.js")}"></script>
   <script src="{asset("js/spotlight.js")}"></script>
   <script src="{asset("js/marquee.js")}"></script>
-  <script src="{asset("js/network.js")}"></script>
   <script src="{asset("main.js")}"></script>
 </body>
 </html>
@@ -421,7 +420,6 @@ def cta():
 
 
 # ---------------------------------------------------------------- home
-QUERY = "who can get my brand cited in AI?"
 rotator = "".join(f'<span>{r}</span>' for r in ROLES)
 home = f'''    <section class="hero" id="top">
       <div class="glow" style="width:620px;height:520px;right:40px;top:80px;background:rgba(129,140,248,.28)"></div>
@@ -437,14 +435,6 @@ home = f'''    <section class="hero" id="top">
         </div>
         <div class="hero-visual" data-hero>
           {portrait("h", "portrait.png", "Portrait of Om Gupta")}
-          <div class="engine" role="img" aria-label="An AI answer to &lsquo;{QUERY}&rsquo; that cites Om Gupta&rsquo;s About and Skills pages">
-            <div class="engine-bar" aria-hidden="true">{ICON["search"]}<span class="engine-query" data-query="{QUERY}">{QUERY}</span><span class="caret"></span></div>
-            <div class="engine-body" aria-hidden="true"><span class="engine-tag">Answer</span><p class="engine-answer"><strong>Om Gupta</strong> tracks how brands get cited across ChatGPT, Gemini, Perplexity and AI Overviews, then shapes content to earn those citations <span class="cite">1</span>. Backed by technical SEO <span class="cite">2</span>.</p></div>
-            <div class="engine-sources">
-              <a class="src" href="about.html"><span class="cite">1</span><span>About Om Gupta<small>omgupta / about</small></span></a>
-              <a class="src" href="skills.html"><span class="cite">2</span><span>Skills &amp; Expertise<small>omgupta / skills</small></span></a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
