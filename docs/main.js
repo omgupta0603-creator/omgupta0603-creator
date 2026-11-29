@@ -213,5 +213,23 @@ if (lightbox && typeof lightbox.showModal === 'function') {
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
 }
 
+// ===== Sticky audit bar: slides up after a moment; closing it keeps it hidden for this visitor =====
+const ctaBar = document.querySelector('.cta-bar');
+if (ctaBar) {
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('ctaBarClosed') === '1'; } catch (e) { /* storage blocked */ }
+  if (!dismissed) {
+    ctaBar.hidden = false;
+    document.body.classList.add('has-cta-bar');
+    setTimeout(() => ctaBar.classList.add('is-in'), 1200);
+    ctaBar.querySelector('.cta-bar-close').addEventListener('click', () => {
+      ctaBar.classList.remove('is-in');
+      document.body.classList.remove('has-cta-bar');
+      try { localStorage.setItem('ctaBarClosed', '1'); } catch (e) { /* storage blocked */ }
+      setTimeout(() => { ctaBar.hidden = true; }, 500);
+    });
+  }
+}
+
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();

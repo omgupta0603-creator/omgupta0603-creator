@@ -353,7 +353,7 @@ def page(fname, title, desc, body):
   <main>
 {body}
   </main>
-
+{cta_bar(fname)}
   <footer class="footer">
     <div class="wrap grid cols-4">
       <div><span class="logo">om<b>.</b>gupta</span><p style="margin-top:16px;line-height:1.7">SEO &amp; Content Strategist helping brands get found on Google, cited by AI and seen on social.</p></div>
@@ -373,6 +373,21 @@ def page(fname, title, desc, body):
   <script src="main.js"></script>
 </body>
 </html>
+'''
+
+
+def cta_bar(fname):
+    """Sticky audit bar along the bottom of every page except Contact; visitors can dismiss it."""
+    if fname == "contact.html":
+        return ""
+    return f'''  <aside class="cta-bar" aria-label="Free audit" hidden>
+    <div class="wrap cta-bar-inner">
+      <img class="cta-bar-photo" src="assets/cta-portrait.png" alt="" width="148" height="240">
+      <div class="cta-bar-copy"><b>Get a free SEO &amp; AI visibility audit</b><span>See where you rank on Google and whether ChatGPT, Gemini and AI Overviews mention you.</span></div>
+      <div class="cta-bar-actions"><a class="btn btn-solid btn-sm" href="contact.html?subject=Free%20SEO%20and%20AI%20visibility%20audit">Get free audit <span class="arrow">&rarr;</span></a><a class="btn btn-sm cta-bar-phone" href="{PHONE_HREF}">{ICON["chat"]}<span>{PHONE}</span></a></div>
+      <button class="cta-bar-close" type="button" aria-label="Close">&times;</button>
+    </div>
+  </aside>
 '''
 
 
