@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Om Gupta Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: a personal-brand site in the soravjain.com mould. White page, coloured full-width bands
+   with cut-out portraits, centred 1140px column, left-aligned text, one orange accent from Om's PDF. */
+:root {
+  --ink: #1D1E22;        /* charcoal from the portfolio PDF */
+  --paper: #FFFFFF;
+  --mist: #F2F3F5;       /* cool light band, not cream */
+  --line: #E1E3E8;
+  --muted: #5A5E67;
+  --orange: #F26A2E;     /* Om's brand orange */
+  --orange-deep: #D4531B;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Figtree", "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--body); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+.wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 6px; font: 600 15px var(--body); text-decoration: none; border: 2px solid var(--orange); background: var(--orange); color: #fff; cursor: pointer; transition: background .15s, color .15s; }
+.btn:hover { background: var(--orange-deep); border-color: var(--orange-deep); }
+.btn.ghost { background: transparent; color: var(--orange); }
+.btn.ghost:hover { background: var(--orange); color: #fff; }
+.btn.light { background: #fff; color: var(--ink); border-color: #fff; }
+.btn.light:hover { background: transparent; color: #fff; }
+.btn.line-white { background: transparent; color: #fff; border-color: #fff; }
+.btn.line-white:hover { background: #fff; color: var(--orange); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* section heading: light lead-in + bold name, short orange bar (the reference's signature) */
+.head { margin-bottom: 40px; }
+.head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 400; line-height: 1.2; }
+.head h2 b { font-weight: 800; }
+.head::after { content: ""; display: block; width: 42px; height: 4px; background: var(--orange); margin-top: 14px; }
+.head p { margin-top: 18px; color: var(--muted); max-width: 640px; }
+.section { padding-block: 84px; }
+
+/* top contact bar */
+.topbar { background: var(--ink); color: #D7D9DE; font-size: 14px; }
+.topbar .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 8px; flex-wrap: wrap; }
+.topbar a { text-decoration: none; color: #fff; }
+.topbar span + span { margin-left: 22px; }
+
+/* header */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 16px; }
+.logo { font: 800 22px var(--display); text-decoration: none; letter-spacing: -0.02em; }
+.logo i { font-style: normal; color: var(--orange); }
+nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-weight: 600; font-size: 15px; }
+nav a { text-decoration: none; }
+nav a:hover, nav a[aria-current] { color: var(--orange); }
+.menu { display: none; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font: 600 14px var(--body); }
+
+/* hero */
+.hero { background: var(--mist); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: end; }
+.hero-copy { padding-block: 72px 80px; }
+.hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 400; line-height: 1.15; }
+.hero h1 b { font-weight: 800; color: var(--orange); }
+.hero .proof { margin-top: 20px; font: 700 18px/1.5 var(--display); }
+.hero .lede { margin-top: 16px; color: var(--muted); max-width: 540px; }
+.hero .actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-photo { position: relative; align-self: end; display: flex; justify-content: center; }
+.hero-photo::before { content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 88%; aspect-ratio: 1; border-radius: 50% 50% 0 0 / 50% 50% 0 0; background: var(--orange); height: auto; max-height: 82%; }
+.hero-photo img { position: relative; width: min(440px, 100%); }
+
+/* strip under hero */
+.startbar { background: var(--ink); color: #fff; }
+.startbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 22px; flex-wrap: wrap; }
+.startbar h2 { font-size: 1.45rem; font-weight: 800; }
+.startbar p { color: #C9CCD2; }
+
+/* brands */
+.brands { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 28px 34px; align-items: center; }
+.brands img { max-height: 54px; width: auto; margin: 0 auto; filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s; }
+.brands li:hover img { filter: none; opacity: 1; }
+.brands { list-style: none; padding: 0; margin: 0; }
+
+/* orange band with portrait */
+.band { background: var(--orange); color: #fff; overflow: hidden; }
+.band .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: end; }
+.band-photo img { width: min(400px, 100%); margin-top: 40px; }
+.band-copy { padding-block: 64px; align-self: center; }
+.band-copy h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 400; line-height: 1.2; }
+.band-copy h2 b { font-weight: 800; display: block; }
+.band-copy > p { margin-top: 14px; color: #FFE7DC; max-width: 560px; }
+.figures { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; border-top: 1px solid rgba(255,255,255,.35); padding-top: 24px; }
+.figures b { display: block; font: 800 2.1rem/1 var(--display); }
+.figures span { display: block; margin-top: 6px; font-size: 15px; color: #FFE7DC; }
+.band-copy .btn { margin-top: 30px; }
+
+/* services */
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.service { background: #fff; border-radius: 6px; padding: 26px 26px 28px; box-shadow: 0 2px 14px rgba(29, 30, 34, .09); display: flex; flex-direction: column; }
+.service h3 { font-size: 1.2rem; font-weight: 700; }
+.service ul { margin: 14px 0 22px; padding-left: 18px; color: var(--muted); font-size: 15.5px; }
+.service li + li { margin-top: 4px; }
+.service .btn { margin-top: auto; align-self: flex-start; padding: 9px 18px; font-size: 14px; }
+
+/* results (blog-card style) */
+.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.result { background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 14px rgba(29, 30, 34, .09); text-decoration: none; display: flex; flex-direction: column; }
+.result .shot { aspect-ratio: 16 / 10; background: #202124; overflow: hidden; }
+.result .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.result .shot.white { background: #fff; }
+.result .shot.white img { object-fit: contain; }
+.result div { padding: 20px 22px 24px; }
+.result h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.35; }
+.result p { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+.result:hover h3 { color: var(--orange); }
+
+/* stats strip */
+.stats { background: var(--mist); }
+.stats .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-block: 46px; }
+.stat { text-align: center; padding: 6px 12px; }
+.stat + .stat { border-left: 1px solid #CDD0D6; }
+.stat b { font: 700 2.4rem/1 var(--display); }
+.stat b i { font-style: normal; color: var(--orange); }
+.stat span { display: block; margin-top: 10px; font-style: italic; color: var(--muted); }
+
+/* work history */
+.jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.job { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding-block: 22px; border-top: 1px solid var(--line); }
+.job img { width: 64px; height: 64px; object-fit: contain; border: 1px solid var(--line); border-radius: 6px; padding: 6px; background: #fff; }
+.job h3 { font-size: 1.05rem; font-weight: 700; }
+.job .when { font-size: 14px; color: var(--orange-deep); font-weight: 600; margin-top: 2px; }
+.job p { font-size: 15px; color: var(--muted); margin-top: 6px; }
+
+/* consult band */
+.consult { background: var(--ink); color: #fff; overflow: hidden; }
+.consult .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: end; }
+.consult-copy { padding-block: 70px; align-self: center; }
+.consult-copy h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 400; line-height: 1.2; }
+.consult-copy h2 b { font-weight: 800; }
+.consult-copy h2::after { content: ""; display: block; width: 42px; height: 4px; background: var(--orange); margin-top: 14px; }
+.consult-copy p { margin-top: 18px; color: #C9CCD2; max-width: 520px; }
+.consult-copy .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.phone { font: 700 1.25rem var(--display); color: #fff; user-select: all; }
+.consult-photo img { width: min(320px, 100%); margin: 30px auto 0; }
+
+/* form */
+.formband { background: var(--orange); color: #fff; }
+.formband h2 { text-align: center; font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 700; }
+.formband > .wrap > p { text-align: center; margin-top: 10px; color: #FFE7DC; }
+form { max-width: 640px; margin: 32px auto 0; background: #fff; color: var(--ink); border-radius: 6px; padding: 26px; box-shadow: 0 10px 30px rgba(120, 40, 10, .25); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+form .full { grid-column: 1 / -1; }
+label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+input, select, textarea { font: 400 15px var(--body); padding: 11px 12px; border: 1px solid #BFC3CA; border-radius: 5px; background: #fff; color: var(--ink); width: 100%; }
+textarea { min-height: 110px; resize: vertical; }
+form .btn { justify-self: start; background: var(--ink); border-color: var(--ink); }
+form .btn:hover { background: #000; border-color: #000; }
+.note { font-size: 14px; color: var(--muted); align-self: center; }
+
+/* footer */
+footer { background: #151619; color: #BFC2C9; font-size: 15px; padding-bottom: 96px; }
+footer .wrap { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 36px; padding-block: 60px 30px; }
+footer h3 { font-size: 1.05rem; color: var(--orange); }
+footer h3::after { content: ""; display: block; width: 32px; height: 3px; background: var(--orange); margin-top: 10px; }
+footer ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+footer a { text-decoration: none; color: #E4E6EA; }
+footer a:hover { color: var(--orange); }
+footer .logo { color: #fff; }
+footer .about { margin-top: 14px; line-height: 1.6; }
+.copy { border-top: 1px solid #2B2D33; text-align: center; padding-block: 16px; font-size: 14px; }
+
+/* sticky audit bar */
+.sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--orange); color: #fff; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sticky .wrap { display: flex; align-items: center; justify-content: center; gap: 28px; min-height: 76px; flex-wrap: wrap; padding-block: 10px; position: relative; }
+.sticky img { width: 64px; align-self: flex-end; margin-top: -26px; margin-bottom: -10px; }
+.sticky strong { display: block; font: 700 1.2rem var(--display); }
+.sticky span { font-size: 15px; color: #FFE7DC; }
+.sticky .btn { padding: 9px 18px; font-size: 14px; }
+.sticky .x { position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+
+@media (max-width: 960px) {
+  nav ul { display: none; }
+  nav.open ul { display: grid; gap: 0; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); padding: 8px max(20px, env(safe-area-inset-left, 0px)); }
+  nav.open ul a { display: block; padding: 10px 0; }
+  .menu { display: block; }
+  .header-cta { display: none; }
+  .hero .wrap, .band .wrap, .consult .wrap { grid-template-columns: 1fr; gap: 0; }
+  .hero-copy { padding-block: 48px 8px; }
+  .hero-photo img { width: 300px; }
+  .hero-photo::before { width: 300px; height: 250px; max-height: none; aspect-ratio: auto; border-radius: 150px 150px 0 0; }
+  .band-photo { order: 2; } .band-photo img { margin: 0 auto; width: 300px; }
+  .consult-photo img { width: 280px; }
+  .brands { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .services, .results { grid-template-columns: 1fr 1fr; }
+  .stats .wrap { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+  .stat:nth-child(3) { border-left: 0; }
+  .jobs { grid-template-columns: 1fr; }
+  footer .wrap { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .section { padding-block: 60px; }
+  .topbar .wrap { justify-content: center; }
+  .topbar .where { display: none; }
+  .services, .results, form, footer .wrap { grid-template-columns: 1fr; }
+  .brands { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .figures { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .figures b { font-size: 1.6rem; }
+  .sticky img, .sticky span { display: none; }
+  .sticky .wrap { gap: 10px; justify-content: flex-start; padding-right: 56px; }
+  .sticky strong { font-size: 1rem; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div><span class="where">SEO &amp; Content Strategist, Delhi</span></div>
+  <div><span><a href="tel:+919899907821">+91 98999 07821</a></span><span><a href="mailto:omgupta0603@gmail.com">omgupta0603@gmail.com</a></span></div>
+</div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#top">om<i>.</i>gupta</a>
+  <nav id="nav" aria-label="Main">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+    <ul id="nav-list">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#results">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="btn header-cta" href="#contact">Get a free audit</a>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <div class="hero-copy">
+      <h1>Delhi-based <b>SEO &amp; Content Strategist</b> helping brands get found on Google and in AI search</h1>
+      <p class="proof">3.7 years, 16 brands, from FarEye and ICICI Home Finance to Apollo Hospitals</p>
+      <p class="lede">I work on technical SEO, content and AI visibility at AdLift Marketing. Pages I've worked on rank on page one in Google US and India, and get named in Google's AI Overviews.</p>
+      <div class="actions"><a class="btn" href="#contact">Get a free SEO audit</a><a class="btn ghost" href="#results">See my results</a></div>
+    </div>
+    <div class="hero-photo"><img src="../assets/portrait.png" alt="Om Gupta" width="720" height="720"></div>
+  </div></section>
+
+  <div class="startbar"><div class="wrap">
+    <h2>Not sure where you stand?</h2>
+    <p>Send me your site. I'll show you where you rank and whether AI tools mention you.</p>
+    <a class="btn" href="#contact">Check my site</a>
+  </div></div>
+
+  <section class="section"><div class="wrap">
+    <div class="head"><h2>Brands I've <b>worked with</b></h2></div>
+    <ul class="brands">
+      <li><img src="../assets/brands/fareye.png" alt="FarEye"></li>
+      <li><img src="../assets/brands/icici-home-finance.png" alt="ICICI Home Finance"></li>
+      <li><img src="../assets/brands/dtdc.png" alt="DTDC"></li>
+      <li><img src="../assets/brands/apollo.png" alt="Apollo Hospitals"></li>
+      <li><img src="../assets/brands/orientbell.png" alt="Orientbell Tiles"></li>
+      <li><img src="../assets/brands/viraj.png" alt="Viraj Profiles"></li>
+      <li><img src="../assets/brands/saroj.png" alt="Saroj Super Speciality Hospital"></li>
+      <li><img src="../assets/brands/jiit.png" alt="JIIT"></li>
+      <li><img src="../assets/brands/aaft.png" alt="AAFT"></li>
+      <li><img src="../assets/brands/maison-darome.png" alt="Maison D'Arôme"></li>
+      <li><img src="../assets/brands/azure.png" alt="Ãzure Premium Collection"></li>
+      <li><img src="../assets/brands/ajmera.png" alt="Ajmera Fashion"></li>
+      <li><img src="../assets/brands/beach-bum.png" alt="Beach Bum"></li>
+      <li><img src="../assets/brands/roadload.png" alt="Roadload"></li>
+      <li><img src="../assets/brands/dental-care.png" alt="Multispeciality Family Dental Care"></li>
+      <li><img src="../assets/brands/anko-ka-khel.png" alt="Anko Ka Khel"></li>
+    </ul>
+  </div></section>
+
+  <section class="band" id="about"><div class="wrap">
+    <div class="band-photo"><img src="../assets/portrait-suit.png" alt="Om Gupta in a navy blazer" width="720" height="720"></div>
+    <div class="band-copy">
+      <h2>FarEye, last-mile delivery SaaS <b>Page one of Google US</b></h2>
+      <p>At AdLift I lead SEO, content and AI visibility for FarEye. Blog and product pages were rebuilt for search and AI Overviews, with snippet-ready FAQs and monthly citation tracking across ChatGPT, Gemini, Perplexity and Google.</p>
+      <div class="figures">
+        <div><b>2k</b><span>keywords in the top 10</span></div>
+        <div><b>9.1k</b><span>featured snippets won</span></div>
+        <div><b>100+</b><span>pages optimized</span></div>
+      </div>
+      <a class="btn light" href="#results">Read the case study</a>
+    </div>
+  </div></section>
+
+  <section class="section" id="services"><div class="wrap">
+    <div class="head"><h2>How I can <b>help your brand</b></h2><p>Pick one, or combine them into one plan for your brand.</p></div>
+    <div class="services">
+      <article class="service"><h3>Technical SEO</h3><ul><li>Site audits and Search Console coverage fixes</li><li>Core Web Vitals and schema markup</li><li>Internal linking plans</li></ul><a class="btn ghost" href="#contact">Discuss this</a></article>
+      <article class="service"><h3>Content strategy</h3><ul><li>Keyword and content gap analysis</li><li>Blog and product page optimization</li><li>Snippet-ready FAQs</li></ul><a class="btn ghost" href="#contact">Discuss this</a></article>
+      <article class="service"><h3>AI visibility (GEO / AEO)</h3><ul><li>Prompt and citation tracking</li><li>Pages written to be quoted by AI Overviews</li><li>Monthly AI visibility reports</li></ul><a class="btn ghost" href="#contact">Discuss this</a></article>
+      <article class="service"><h3>Local SEO &amp; Google Business Profile</h3><ul><li>Profile setup and clean-up</li><li>Citations and reviews</li><li>Map-pack visibility</li></ul><a class="btn ghost" href="#contact">Discuss this</a></article>
+      <article class="service"><h3>Meta Ads &amp; Google Ads</h3><ul><li>Messaging and lead campaigns</li><li>Cost per result tracked weekly</li><li>Creative and audience tests</li></ul><a class="btn ghost" href="#contact">Discuss this</a></article>
+      <article class="service"><h3>Reporting</h3><ul><li>GA4 and Search Console dashboards</li><li>Excel dashboards</li><li>Clear next steps every month</li></ul><a class="btn ghost" href="#contact">Discuss this</a></article>
+    </div>
+  </div></section>
+
+  <section class="section" id="results" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Recent <b>results</b></h2></div>
+    <div class="results">
+      <a class="result" href="#results"><div class="shot"><img src="../assets/work/viraj-rank-wire-focus.webp" alt="Viraj Profiles ranking first on Google"></div><div><h3>Viraj Profiles: #1 on Google for stainless steel wire and fasteners</h3><p>Three manufacturer keywords at position one, and named first in two AI Overviews.</p></div></a>
+      <a class="result" href="#results"><div class="shot"><img src="../assets/work/aio-3-focus.webp" alt="Google AI Overview naming FarEye"></div><div><h3>FarEye: cited in Google's AI Overviews</h3><p>Named among the leading last-mile delivery platforms and cited for tracking queries.</p></div></a>
+      <a class="result" href="#results"><div class="shot white"><img src="../assets/work/meta-ad.webp" alt="A Meta ad for Sanddeep Bajaj"></div><div><h3>Meta Ads: 3,382 conversations at ₹5.49 each</h3><p>14 messaging campaigns, with Reel ThruPlays at ₹0.01 each.</p></div></a>
+    </div>
+  </div></section>
+
+  <section class="stats" aria-label="In numbers"><div class="wrap">
+    <div class="stat"><b>3.7<i>+</i></b><span>Years in SEO</span></div>
+    <div class="stat"><b>16<i>+</i></b><span>Brands</span></div>
+    <div class="stat"><b>10M</b><span>Reach for one clinic</span></div>
+    <div class="stat"><b>4</b><span>AI engines tracked</span></div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="head"><h2>Where I've <b>worked</b></h2></div>
+    <div class="jobs">
+      <div class="job"><img src="../assets/companies/adlift.png" alt="AdLift"><div><h3>SEO &amp; Content Strategist, AdLift Marketing</h3><p class="when">Mar 2026 to now</p><p>Client calls, strategy decks and AI visibility programs.</p></div></div>
+      <div class="job"><img src="../assets/companies/ebslon.png" alt="Ebslon Infotech"><div><h3>SEO Executive, Ebslon Infotech</h3><p class="when">May 2025 to Mar 2026</p><p>SEO plus Facebook and Google Ads for D2C perfume and dinnerware brands.</p></div></div>
+      <div class="job"><img src="../assets/companies/solarman.png" alt="Solarman"><div><h3>SMO &amp; SEO Executive, Solarman Technology Project</h3><p class="when">Apr 2024 to May 2025</p><p>Built the digital presence from scratch and ran Facebook ads.</p></div></div>
+      <div class="job"><img src="../assets/companies/shadow-infosystem.png" alt="Shadow Infosystem"><div><h3>SEO Executive, Shadow Infosystem</h3><p class="when">Apr 2023 to Apr 2024</p><p>Technical audits, keyword strategy and backlinks.</p></div></div>
+    </div>
+  </div></section>
+
+  <section class="consult"><div class="wrap">
+    <div class="consult-copy">
+      <h2>Talk to Om about <b>your search plan</b></h2>
+      <p>A call about your site, your competitors and what to fix first, on Google and in AI search.</p>
+      <div class="actions"><a class="btn" href="#contact">Book a call</a><span class="phone">+91 98999 07821</span></div>
+    </div>
+    <div class="consult-photo"><img src="../assets/portrait.png" alt="" width="720" height="720"></div>
+  </div></section>
+
+  <section class="section formband" id="contact"><div class="wrap">
+    <h2>Get a free SEO &amp; AI visibility audit</h2>
+    <p>Tell me about your site and I'll reply by email.</p>
+    <form id="audit">
+      <label>Name<input id="f-name" name="name" required autocomplete="name"></label>
+      <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+      <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label>What do you need?<select id="f-need" name="need"><option>SEO audit</option><option>AI visibility</option><option>Local SEO</option><option>Meta or Google Ads</option><option>Something else</option></select></label>
+      <label class="full">Website and goals<textarea id="f-msg" name="message" required></textarea></label>
+      <button class="btn" type="submit">Request my audit</button>
+      <p class="note" id="f-note" aria-live="polite"></p>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><span class="logo">om<i>.</i>gupta</span><p class="about">SEO &amp; Content Strategist at AdLift Marketing, Delhi. BCA, IGNOU. Works in English and Hindi.</p></div>
+  <div><h3>Pages</h3><ul><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#results">Work</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><h3>Services</h3><ul><li>Technical SEO</li><li>Content strategy</li><li>AI visibility</li><li>Local SEO</li><li>Paid ads</li></ul></div>
+  <div><h3>Contact</h3><ul><li>Delhi, India</li><li><a href="tel:+919899907821">+91 98999 07821</a></li><li><a href="mailto:omgupta0603@gmail.com">omgupta0603@gmail.com</a></li></ul></div>
+</div><p class="copy">© 2026 Om Gupta</p></footer>
+
+<aside class="sticky" id="sticky" aria-label="Free audit"><div class="wrap">
+  <img src="../assets/cta-portrait.png" alt="" width="148" height="240">
+  <div><strong>Get a free SEO &amp; AI visibility audit</strong><span>See where you rank and whether AI tools mention you</span></div>
+  <a class="btn line-white" href="#contact">Get my audit</a>
+  <button class="x" type="button" aria-label="Close">×</button>
+</div></aside>
+
+<script>
+const nav = document.getElementById('nav');
+nav.querySelector('.menu').addEventListener('click', (e) => {
+  const open = nav.classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+});
+nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
+document.querySelector('#sticky .x').addEventListener('click', () => { document.getElementById('sticky').hidden = true; });
+document.getElementById('audit').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const note = document.getElementById('f-note');
+  note.textContent = e.target.checkValidity() ? 'Preview only: on the live site this sends your request to Om.' : 'Fill in your name, email and message.';
+});
+</script>
+
+</body>
+</html>
